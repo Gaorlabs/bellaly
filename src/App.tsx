@@ -119,7 +119,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <StoreProvider>
-          <div className="min-h-screen flex flex-col bg-canvas text-ink">
+          <div className="min-h-screen flex flex-col bg-canvas text-ink w-full max-w-full overflow-x-hidden">
             <a
               href="#contenido-principal"
               className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-obsidian text-ivory px-4 py-2 text-xs"
@@ -132,7 +132,7 @@ export default function App() {
             <PullToRefresh />
             <SplashIntro />
 
-            <main id="contenido-principal" className="flex-1">
+            <main id="contenido-principal" className="flex-1 w-full max-w-full overflow-x-hidden">
               <AnimatedRoutes />
             </main>
 

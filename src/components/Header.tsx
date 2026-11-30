@@ -170,7 +170,7 @@ export function Header() {
 
         {/* Zona 3: Instalar app, buscador, tema, favoritos y carrito */}
         <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
-          <div className="shrink-0">
+          <div className="hidden sm:block shrink-0">
             <PWAInstallButton variant="header-pill" />
           </div>
 
@@ -183,7 +183,7 @@ export function Header() {
               openVipModal();
             }}
             aria-label={isVipMember ? 'Ver membresía de Socia VIP' : 'Abrir Club de Socios VIP WhatsApp'}
-            className={`inline-flex h-9 items-center gap-1.5 px-2 sm:px-2.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+            className={`inline-flex h-8 sm:h-9 items-center gap-1.5 px-2 sm:px-2.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
               isVipMember
                 ? 'bg-gradient-to-r from-[#B03264] to-[#751c40] text-white border border-[#E5C378]/60 shadow-[0_0_12px_rgba(229,195,120,0.25)]'
                 : 'text-[#F2A4C1] hover:text-white border border-[#DF5E90]/40 hover:border-[#DF5E90] bg-[#DF5E90]/10'
@@ -202,7 +202,7 @@ export function Header() {
               openSearch();
             }}
             aria-label="Buscar productos"
-            className="inline-flex h-11 md:h-10 items-center gap-2 px-2.5 text-ivory/85 hover:text-white whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex h-11 md:h-10 items-center gap-2 px-2.5 text-ivory/85 hover:text-white whitespace-nowrap shrink-0"
           >
             <Search className="h-[19px] w-[19px]" aria-hidden="true" />
             <span className="hidden xl:inline text-xs tracking-wide text-ivory/70">Buscar</span>
@@ -216,7 +216,7 @@ export function Header() {
               toggleTheme();
             }}
             aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="inline-flex h-11 w-11 md:h-10 md:w-10 items-center justify-center text-ivory/80 hover:text-white shrink-0"
+            className="hidden sm:inline-flex h-11 w-11 md:h-10 md:w-10 items-center justify-center text-ivory/80 hover:text-white shrink-0"
           >
             {theme === 'dark' ? (
               <Sun className="h-[18px] w-[18px]" aria-hidden="true" />

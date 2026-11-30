@@ -204,19 +204,19 @@ export function SplashIntro() {
             ))}
           </div>
 
-          {/* Bloque central: Arco luminoso + Monograma/Wordmark BELLALY */}
+          {/* Bloque central: Arco luminoso + Monograma/Wordmark BELLALY perfectamente centrado */}
           <motion.div
-            initial={{ scale: 0.91 }}
-            animate={{ scale: 1.05 }}
-            transition={{ duration: 3.7, ease: 'easeOut' }}
-            className="relative z-10 flex flex-col items-center px-6"
+            initial={{ scale: 0.94 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 3.2, ease: 'easeOut' }}
+            className="relative z-10 flex flex-col items-center justify-center w-full max-w-full px-4 text-center overflow-hidden"
           >
             {/* Arco de luz delicado estilo Disney+ en degradado frambuesa */}
             <svg
               viewBox="0 0 280 54"
               fill="none"
               aria-hidden="true"
-              className="w-58 sm:w-76 h-12 sm:h-15 -mb-2 overflow-visible"
+              className="w-48 sm:w-64 md:w-76 h-10 sm:h-14 -mb-2 overflow-hidden mx-auto"
             >
               <defs>
                 <linearGradient id="bellaly-arc-grad" x1="0%" y1="50%" x2="100%" y2="50%">
@@ -246,8 +246,8 @@ export function SplashIntro() {
               />
             </svg>
 
-            {/* Letras B E L L A L Y emergiendo con máscara cinematográfica */}
-            <div className="flex items-center justify-center overflow-hidden py-1">
+            {/* Letras B E L L A L Y perfectamente centradas sin desvío */}
+            <div className="flex items-center justify-center overflow-hidden py-1 mr-[-0.18em] sm:mr-[-0.22em]">
               {BRAND_LETTERS.map((letter, idx) => (
                 <motion.span
                   key={`${letter}-${idx}`}
@@ -258,19 +258,19 @@ export function SplashIntro() {
                     duration: 0.85,
                     ease: TEXT_EASE,
                   }}
-                  className="font-serif text-[2.95rem] sm:text-6xl md:text-7xl font-medium tracking-[0.24em] text-[#FAF8F8] pl-[0.12em]"
+                  className="font-serif text-[2.1rem] sm:text-5xl md:text-6xl font-medium tracking-[0.18em] sm:tracking-[0.22em] text-[#FAF8F8]"
                 >
                   {letter}
                 </motion.span>
               ))}
             </div>
 
-            {/* Sub-marca BOUTIQUE con tipografía sans ultra espaciosa */}
+            {/* Sub-marca BOUTIQUE perfectamente centrada */}
             <motion.p
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 0.95, y: 0 }}
               transition={{ delay: 1.35, duration: 0.85, ease: TEXT_EASE }}
-              className="mt-1 text-[11px] sm:text-xs font-sans font-light uppercase tracking-[0.52em] text-[#E5C378] pl-[0.52em]"
+              className="mt-1 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.42em] sm:tracking-[0.5em] mr-[-0.42em] sm:mr-[-0.5em] text-[#E5C378] text-center w-full"
             >
               BOUTIQUE
             </motion.p>
@@ -280,15 +280,15 @@ export function SplashIntro() {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ delay: 1.6, duration: 0.95, ease: TEXT_EASE }}
-              className="mt-3.5 h-[1.5px] w-44 sm:w-56 bg-gradient-to-r from-transparent via-[#DF5E90] to-transparent"
+              className="mt-3.5 h-[1.5px] w-36 sm:w-52 bg-gradient-to-r from-transparent via-[#DF5E90] to-transparent mx-auto"
             />
 
-            {/* Subtítulo: HUANCAYO · PERÚ */}
+            {/* Subtítulo: HUANCAYO · PERÚ perfectamente centrado */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 0.9, y: 0 }}
               transition={{ delay: 1.95, duration: 0.85, ease: TEXT_EASE }}
-              className="mt-3.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#FAF8F8]/90 pl-[0.46em]"
+              className="mt-3 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.36em] sm:tracking-[0.46em] mr-[-0.36em] sm:mr-[-0.46em] text-[#FAF8F8]/90 text-center w-full"
             >
               HUANCAYO · PERÚ
             </motion.p>

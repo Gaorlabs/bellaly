@@ -10,9 +10,9 @@ export function AnnouncementBar() {
   if (dismissed) return null;
 
   return (
-    <div className="bg-[#B03264] text-white text-xs leading-tight">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 h-9">
-        <span className="hidden sm:inline-block w-6" aria-hidden="true" />
+    <div className="bg-[#B03264] text-white text-xs leading-tight overflow-hidden">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-8 h-9">
+        <span className="inline-block w-7 shrink-0" aria-hidden="true" />
         <div className="truncate text-center font-medium tracking-wide flex items-center justify-center gap-2 mx-auto">
           <span className="hidden md:inline">Envío gratis desde {formatPEN(STORE_CONFIG.freeShippingThreshold)} · Recojo en El Tambo</span>
           <span className="hidden md:inline text-white/50">|</span>
