@@ -1,0 +1,6 @@
+{
+  "name": "VALERA Boutique Perú",
+  "description": "Tienda online editorial de maquillaje, accesorios y marroquinería para mujer y hombre en Perú con pago directo por Yape.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
