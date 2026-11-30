@@ -99,7 +99,7 @@ export function QuickViewModal() {
                   )}
                 </div>
 
-                <h2 id="quick-view-title" className="mt-1.5 font-serif text-3xl leading-tight">
+                <h2 id="quick-view-title" className="mt-1.5 font-serif text-[28px] sm:text-[32px] font-medium leading-tight">
                   {quickViewProduct.nombre}
                 </h2>
 

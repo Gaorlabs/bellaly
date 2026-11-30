@@ -116,10 +116,10 @@ export function Header() {
                 to="/"
                 className="hidden md:flex flex-col items-start justify-center leading-none py-0.5 group shrink-0"
               >
-                <span className="font-serif text-2xl sm:text-[25px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap group-hover:text-white transition-colors">
+                <span className="font-serif text-2xl sm:text-[26px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap group-hover:text-white transition-colors">
                   {STORE_CONFIG.brandName}
                 </span>
-                <span className="text-[8px] sm:text-[8.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] -mt-0.5">
+                <span className="text-[8.5px] sm:text-[9.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] -mt-0.5">
                   Boutique
                 </span>
               </Link>
@@ -129,10 +129,10 @@ export function Header() {
               to="/"
               className="flex flex-col items-start justify-center leading-none py-0.5 group shrink-0"
             >
-              <span className="font-serif text-[22px] sm:text-[25px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap group-hover:text-white transition-colors">
+              <span className="font-serif text-[23px] sm:text-[26px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap group-hover:text-white transition-colors">
                 {STORE_CONFIG.brandName}
               </span>
-              <span className="text-[8px] sm:text-[8.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] -mt-0.5">
+              <span className="text-[8.5px] sm:text-[9.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] -mt-0.5">
                 Boutique
               </span>
             </Link>

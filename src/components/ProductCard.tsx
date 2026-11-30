@@ -139,7 +139,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <Link
           to={`/producto/${product.slug}`}
-          className="sm:mt-1 font-serif text-[16px] sm:text-[19px] leading-snug text-ink hover:text-accent transition-colors line-clamp-2"
+          className="sm:mt-1 font-serif text-[17.5px] sm:text-[20.5px] font-medium leading-snug text-ink hover:text-accent transition-colors line-clamp-2"
         >
           {product.nombre}
         </Link>

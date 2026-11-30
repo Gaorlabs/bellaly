@@ -199,7 +199,7 @@ export function CartDrawer() {
                             <Link
                               to={`/producto/${item.slug}`}
                               onClick={closeCart}
-                              className="font-serif text-base leading-snug text-ink hover:text-accent transition-colors line-clamp-2"
+                              className="font-serif text-[17px] sm:text-[18px] font-medium leading-snug text-ink hover:text-accent transition-colors line-clamp-2"
                             >
                               {item.nombre}
                             </Link>

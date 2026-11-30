@@ -106,7 +106,7 @@ export function WishlistDrawer() {
                             <Link
                               to={`/producto/${product.slug}`}
                               onClick={closeWishlist}
-                              className="font-serif text-base leading-snug hover:text-accent transition-colors"
+                              className="font-serif text-[17px] sm:text-[18px] font-medium leading-snug hover:text-accent transition-colors"
                             >
                               {product.nombre}
                             </Link>

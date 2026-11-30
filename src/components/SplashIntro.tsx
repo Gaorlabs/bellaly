@@ -246,8 +246,8 @@ export function SplashIntro() {
               />
             </svg>
 
-            {/* Letras B E L L A L Y perfectamente centradas sin desvío */}
-            <div className="flex items-center justify-center overflow-hidden py-1 mr-[-0.18em] sm:mr-[-0.22em]">
+            {/* Letras B E L L A L Y perfectamente centradas con 1 punto más de tamaño */}
+            <div className="flex items-center justify-center overflow-hidden py-1 mr-[-0.16em] sm:mr-[-0.22em]">
               {BRAND_LETTERS.map((letter, idx) => (
                 <motion.span
                   key={`${letter}-${idx}`}
@@ -258,7 +258,7 @@ export function SplashIntro() {
                     duration: 0.85,
                     ease: TEXT_EASE,
                   }}
-                  className="font-serif text-[2.1rem] sm:text-5xl md:text-6xl font-medium tracking-[0.18em] sm:tracking-[0.22em] text-[#FAF8F8]"
+                  className="font-serif text-[2.45rem] sm:text-[3.25rem] md:text-6xl lg:text-7xl font-medium tracking-[0.16em] sm:tracking-[0.22em] text-[#FAF8F8]"
                 >
                   {letter}
                 </motion.span>
@@ -270,7 +270,7 @@ export function SplashIntro() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 0.95, y: 0 }}
               transition={{ delay: 1.35, duration: 0.85, ease: TEXT_EASE }}
-              className="mt-1 text-[10px] sm:text-[11px] font-sans font-light uppercase tracking-[0.42em] sm:tracking-[0.5em] mr-[-0.42em] sm:mr-[-0.5em] text-[#E5C378] text-center w-full"
+              className="mt-1 text-[11px] sm:text-xs font-sans font-light uppercase tracking-[0.44em] sm:tracking-[0.52em] mr-[-0.44em] sm:mr-[-0.52em] text-[#E5C378] text-center w-full"
             >
               BOUTIQUE
             </motion.p>
@@ -280,7 +280,7 @@ export function SplashIntro() {
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
               transition={{ delay: 1.6, duration: 0.95, ease: TEXT_EASE }}
-              className="mt-3.5 h-[1.5px] w-36 sm:w-52 bg-gradient-to-r from-transparent via-[#DF5E90] to-transparent mx-auto"
+              className="mt-3.5 h-[1.5px] w-40 sm:w-56 bg-gradient-to-r from-transparent via-[#DF5E90] to-transparent mx-auto"
             />
 
             {/* Subtítulo: HUANCAYO · PERÚ perfectamente centrado */}
@@ -288,7 +288,7 @@ export function SplashIntro() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 0.9, y: 0 }}
               transition={{ delay: 1.95, duration: 0.85, ease: TEXT_EASE }}
-              className="mt-3 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.36em] sm:tracking-[0.46em] mr-[-0.36em] sm:mr-[-0.46em] text-[#FAF8F8]/90 text-center w-full"
+              className="mt-3 text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.38em] sm:tracking-[0.46em] mr-[-0.38em] sm:mr-[-0.46em] text-[#FAF8F8]/90 text-center w-full"
             >
               HUANCAYO · PERÚ
             </motion.p>

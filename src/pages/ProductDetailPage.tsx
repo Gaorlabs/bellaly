@@ -314,7 +314,7 @@ export function ProductDetailPage() {
             )}
 
             <div className="flex items-start justify-between gap-3">
-              <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] text-ink">
+              <h1 className="mt-2 font-serif text-[32px] sm:text-[40px] lg:text-[45px] font-medium leading-[1.08] text-ink">
                 {product.nombre}
               </h1>
               <button
