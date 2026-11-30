@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Check, Eye, Heart } from 'lucide-react';
+import { Check, Crown, Eye, Heart } from 'lucide-react';
 import { SPRING_BOUNCE, SPRING_SNAPPY } from '../config/motion';
 import { formatPEN } from '../config/store';
 import { useStore } from '../context/StoreContext';
 import type { Product } from '../types/store';
+import { triggerHaptic } from '../utils/haptics';
 import { EditorialImage } from './EditorialImage';
 
 interface ProductCardProps {
@@ -13,7 +14,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const { addToCart, toggleWishlist, isWishlisted, openQuickView } = useStore();
+  const { addToCart, toggleWishlist, isWishlisted, openQuickView, isVipMember, openVipModal } = useStore();
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const [justAdded, setJustAdded] = useState(false);
 
@@ -50,18 +51,26 @@ export function ProductCard({ product }: ProductCardProps) {
           />
         </Link>
 
-        {/* Etiqueta editorial mínima */}
-        {(discountPercent > 0 || product.esNovedad) && (
-          <span
-            className={`pointer-events-none absolute top-3 left-3 px-2 py-0.5 text-[11px] font-medium tracking-wider uppercase ${
-              discountPercent > 0
-                ? 'bg-sale text-white'
-                : 'bg-canvas/90 text-ink'
-            }`}
-          >
-            {discountPercent > 0 ? `-${discountPercent}%` : 'Nuevo'}
-          </span>
-        )}
+        {/* Etiquetas editoriales: Primicia VIP o Novedad / Descuento */}
+        <div className="pointer-events-none absolute top-3 left-3 flex flex-col gap-1 items-start">
+          {product.esPrimicia && (
+            <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-[#1a131b]/95 text-[#F4D99B] border border-[#D4AF37]/50 flex items-center gap-1 shadow-sm">
+              <Crown className="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
+              Primicia VIP
+            </span>
+          )}
+          {(discountPercent > 0 || product.esNovedad) && !product.esPrimicia && (
+            <span
+              className={`px-2 py-0.5 text-[11px] font-medium tracking-wider uppercase ${
+                discountPercent > 0
+                  ? 'bg-sale text-white'
+                  : 'bg-canvas/90 text-ink'
+              }`}
+            >
+              {discountPercent > 0 ? `-${discountPercent}%` : 'Nuevo'}
+            </span>
+          )}
+        </div>
 
         {/* Controles refinados: favorito con pop elástico + vista rápida */}
         <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
@@ -164,18 +173,51 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        {/* Precio alineado en la base */}
+        {/* Precio alineado en la base con tratamiento VIP */}
         <div className="mt-auto pt-3 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-2 tabular-nums">
-            <span className="text-sm sm:text-[15px] font-semibold text-ink">
-              {formatPEN(product.precio)}
-            </span>
-            {product.precioAnterior && product.precioAnterior > product.precio && (
-              <span className="text-xs text-muted line-through">
-                {formatPEN(product.precioAnterior)}
+          {isVipMember && product.precioSocio ? (
+            <div className="flex flex-col">
+              <div className="flex items-baseline gap-1.5 tabular-nums">
+                <span className="text-sm sm:text-[15px] font-bold text-[#B03264] dark:text-[#F2A4C1]">
+                  {formatPEN(product.precioSocio)}
+                </span>
+                <span className="text-xs text-muted line-through">
+                  {formatPEN(product.precio)}
+                </span>
+              </div>
+              <span className="text-[10px] uppercase font-semibold text-[#D4AF37] tracking-wider flex items-center gap-0.5 mt-0.5">
+                <Crown className="h-2.5 w-2.5" />
+                Socia VIP (-12%)
               </span>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="flex flex-col">
+              <div className="flex items-baseline gap-2 tabular-nums">
+                <span className="text-sm sm:text-[15px] font-semibold text-ink">
+                  {formatPEN(product.precio)}
+                </span>
+                {product.precioAnterior && product.precioAnterior > product.precio && (
+                  <span className="text-xs text-muted line-through">
+                    {formatPEN(product.precioAnterior)}
+                  </span>
+                )}
+              </div>
+              {product.precioSocio && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    triggerHaptic('light');
+                    openVipModal();
+                  }}
+                  className="text-[10.5px] text-[#B03264] dark:text-[#E5C378] hover:underline flex items-center gap-1 font-medium mt-0.5 text-left"
+                >
+                  <Crown className="h-2.5 w-2.5 text-[#D4AF37]" />
+                  <span>{formatPEN(product.precioSocio)} con Pase VIP</span>
+                </button>
+              )}
+            </div>
+          )}
 
           <motion.button
             type="button"

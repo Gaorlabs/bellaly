@@ -11,6 +11,7 @@ import { useSeo } from '../hooks/useSeo';
 import type { ShadeFamily } from '../types/store';
 import { EditorialImage } from '../components/EditorialImage';
 import { ProductCard } from '../components/ProductCard';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 import { triggerHaptic } from '../utils/haptics';
 
 interface HeroSlide {
@@ -736,6 +737,11 @@ export function HomePage() {
           </div>
         </Link>
       </motion.section>
+
+      {/* 5.5 APP MÓVIL CARD PROMINENTE */}
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-8 py-4 sm:py-8">
+        <PWAInstallButton variant="card" />
+      </section>
 
       {/* 6. RESEÑAS COMPACTAS DESLIZABLES */}
       <motion.section

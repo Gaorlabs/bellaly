@@ -265,20 +265,30 @@ export function SplashIntro() {
               ))}
             </div>
 
+            {/* Sub-marca BOUTIQUE con tipografía sans ultra espaciosa */}
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 0.95, y: 0 }}
+              transition={{ delay: 1.35, duration: 0.85, ease: TEXT_EASE }}
+              className="mt-1 text-[11px] sm:text-xs font-sans font-light uppercase tracking-[0.52em] text-[#E5C378] pl-[0.52em]"
+            >
+              BOUTIQUE
+            </motion.p>
+
             {/* Línea de firma en frambuesa expandiéndose desde el centro */}
             <motion.div
               initial={{ scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ delay: 1.5, duration: 0.95, ease: TEXT_EASE }}
-              className="mt-3 h-[1.5px] w-44 sm:w-56 bg-gradient-to-r from-transparent via-[#DF5E90] to-transparent"
+              transition={{ delay: 1.6, duration: 0.95, ease: TEXT_EASE }}
+              className="mt-3.5 h-[1.5px] w-44 sm:w-56 bg-gradient-to-r from-transparent via-[#DF5E90] to-transparent"
             />
 
             {/* Subtítulo: HUANCAYO · PERÚ */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 0.9, y: 0 }}
-              transition={{ delay: 1.85, duration: 0.85, ease: TEXT_EASE }}
-              className="mt-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.46em] text-[#FAF8F8]/90 pl-[0.46em]"
+              transition={{ delay: 1.95, duration: 0.85, ease: TEXT_EASE }}
+              className="mt-3.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.46em] text-[#FAF8F8]/90 pl-[0.46em]"
             >
               HUANCAYO · PERÚ
             </motion.p>

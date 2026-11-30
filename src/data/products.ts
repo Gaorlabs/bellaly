@@ -10,7 +10,7 @@ import type { Product, ReviewItem } from '../types/store';
  * Todas las imágenes provienen de src/config/media.ts para facilitar
  * el reemplazo desde un único lugar.
  */
-export const INITIAL_PRODUCTS: Product[] = [
+const RAW_INITIAL_PRODUCTS: Product[] = [
   // =========================================================================
   // MAQUILLAJE — 10 PRODUCTOS (PRODUCTO ESTRELLA)
   // =========================================================================
@@ -908,6 +908,16 @@ export const INITIAL_PRODUCTS: Product[] = [
     creadoEn: '2026-11-25',
   },
 ];
+
+export const INITIAL_PRODUCTS: Product[] = RAW_INITIAL_PRODUCTS.map((p) => {
+  const isPrimicia = p.id === 'hom-11' || p.id === 'maq-01' || p.id === 'muj-01';
+  const precioSocio = p.precioSocio ?? Math.max(Math.round(p.precio * 0.88), 10);
+  return {
+    ...p,
+    precioSocio,
+    esPrimicia: p.esPrimicia ?? isPrimicia,
+  };
+});
 
 export const CUSTOMER_REVIEWS: ReviewItem[] = [
   {

@@ -17,9 +17,14 @@ export function Footer() {
             <div className="space-y-4">
               <Link
                 to="/"
-                className="inline-block font-serif text-2xl tracking-[0.18em] text-ivory"
+                className="flex flex-col items-start leading-none group"
               >
-                {STORE_CONFIG.brandName}
+                <span className="font-serif text-2xl tracking-[0.18em] text-ivory group-hover:text-white transition-colors">
+                  {STORE_CONFIG.brandName}
+                </span>
+                <span className="text-[9px] font-sans font-light tracking-[0.34em] uppercase text-[#E5C378]/90 mt-1 pl-[0.12em]">
+                  Boutique
+                </span>
               </Link>
               <p className="text-sm leading-relaxed text-ivory/70 max-w-[34ch]">
                 Boutique peruana de maquillaje, perfumes para hombre, marroquinería y accesorios. Visítanos en El Tambo, Huancayo o compra con envío a todo el Perú.

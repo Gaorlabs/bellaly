@@ -8,6 +8,7 @@ import { triggerHaptic } from '../utils/haptics';
 const CART_KEY = 'valera_cart_v1';
 const WISHLIST_KEY = 'valera_wishlist_v1';
 const THEME_KEY = 'valera_theme_v1';
+const VIP_KEY = 'bellaly_vip_v1';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -46,6 +47,15 @@ interface StoreContextValue {
   openQuickView: (product: Product) => void;
   closeQuickView: () => void;
 
+  // Socio VIP / Club de WhatsApp
+  isVipMember: boolean;
+  vipMemberPhone: string | null;
+  activateVip: (phoneOrCode: string) => boolean;
+  deactivateVip: () => void;
+  isVipModalOpen: boolean;
+  openVipModal: () => void;
+  closeVipModal: () => void;
+
   theme: ThemeMode;
   toggleTheme: () => void;
 
@@ -75,6 +85,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (saved === 'dark' || saved === 'light') return saved;
     return 'light';
   });
+
+  const [vipState, setVipState] = useState<{ isVip: boolean; phone: string | null }>(() =>
+    readJSON<{ isVip: boolean; phone: string | null }>(VIP_KEY, { isVip: false, phone: null })
+  );
+  const [isVipModalOpen, setIsVipModalOpen] = useState(false);
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
@@ -131,8 +146,79 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
+  const activateVip = useCallback(
+    (input: string): boolean => {
+      const clean = input.trim();
+      if (!clean) return false;
+      const isCode = clean.toUpperCase() === STORE_CONFIG.vipClub.secretCode.toUpperCase();
+      const isPhone = clean.replace(/\D/g, '').length >= 9;
+
+      if (isCode || isPhone || clean.length >= 4) {
+        const phoneLabel = isCode ? 'Comunidad WhatsApp' : clean;
+        const newState = { isVip: true, phone: phoneLabel };
+        setVipState(newState);
+        try {
+          window.localStorage.setItem(VIP_KEY, JSON.stringify(newState));
+        } catch {}
+
+        // Actualizar precios en carrito si ya hay productos
+        setCart((prev) =>
+          prev.map((item) => {
+            const product = products.find((p) => p.id === item.productId);
+            if (product && product.precioSocio) {
+              return {
+                ...item,
+                precio: product.precioSocio,
+                precioAnterior: product.precio,
+                precioSocio: product.precioSocio,
+              };
+            }
+            return item;
+          })
+        );
+
+        triggerHaptic('success');
+        showToast('⭐ ¡Pase de Socio VIP activado! Precios exclusivos desbloqueados');
+        return true;
+      }
+      return false;
+    },
+    [products, showToast]
+  );
+
+  const deactivateVip = useCallback(() => {
+    const newState = { isVip: false, phone: null };
+    setVipState(newState);
+    try {
+      window.localStorage.setItem(VIP_KEY, JSON.stringify(newState));
+    } catch {}
+
+    // Restaurar precios estándar en el carrito
+    setCart((prev) =>
+      prev.map((item) => {
+        const product = products.find((p) => p.id === item.productId);
+        if (product) {
+          return {
+            ...item,
+            precio: product.precio,
+            precioAnterior: product.precioAnterior,
+          };
+        }
+        return item;
+      })
+    );
+
+    triggerHaptic('light');
+    showToast('Modo Socio VIP desactivado');
+  }, [products, showToast]);
+
   const addToCart = useCallback(
     (product: Product, variant: ProductVariant, quantity = 1, openDrawer = true) => {
+      const effectivePrice =
+        vipState.isVip && product.precioSocio ? product.precioSocio : product.precio;
+      const previousPrice =
+        vipState.isVip && product.precioSocio ? product.precio : product.precioAnterior;
+
       setCart((prev) => {
         const idx = prev.findIndex(
           (item) => item.productId === product.id && item.variantId === variant.id
@@ -142,6 +228,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             i === idx
               ? {
                   ...item,
+                  precio: effectivePrice,
+                  precioAnterior: previousPrice,
+                  precioSocio: product.precioSocio,
                   cantidad: Math.min(item.cantidad + quantity, Math.max(variant.stock, 1)),
                 }
               : item
@@ -160,8 +249,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             variantId: variant.id,
             variantNombre: variant.nombre,
             variantHex: variant.hex,
-            precio: product.precio,
-            precioAnterior: product.precioAnterior,
+            precio: effectivePrice,
+            precioAnterior: previousPrice,
+            precioSocio: product.precioSocio,
             cantidad: Math.min(quantity, Math.max(variant.stock, 1)),
             stockDisponible: variant.stock,
           },
@@ -173,7 +263,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setIsCartOpen(true);
       }
     },
-    [showToast]
+    [vipState.isVip, showToast]
   );
 
   const updateCartQuantity = useCallback(
@@ -199,6 +289,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setCart((prev) =>
       prev.filter((item) => !(item.productId === productId && item.variantId === variantId))
     );
+    triggerHaptic('light');
   }, []);
 
   const clearCart = useCallback(() => {
@@ -207,11 +298,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const toggleWishlist = useCallback(
     (productId: string) => {
-      triggerHaptic('light');
       setWishlistIds((prev) => {
         const exists = prev.includes(productId);
-        showToast(exists ? 'Quitado de favoritos' : 'Guardado en favoritos');
-        return exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+        triggerHaptic(exists ? 'light' : 'medium');
+        const next = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+        showToast(exists ? 'Eliminado de favoritos' : 'Guardado en tus favoritos');
+        return next;
       });
     },
     [showToast]
@@ -271,6 +363,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       quickViewProduct,
       openQuickView: (product) => setQuickViewProduct(product),
       closeQuickView: () => setQuickViewProduct(null),
+
+      // Socio VIP
+      isVipMember: vipState.isVip,
+      vipMemberPhone: vipState.phone,
+      activateVip,
+      deactivateVip,
+      isVipModalOpen,
+      openVipModal: () => setIsVipModalOpen(true),
+      closeVipModal: () => setIsVipModalOpen(false),
+
       theme,
       toggleTheme,
       toastMessage,
@@ -296,6 +398,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       isWishlistOpen,
       isSearchOpen,
       quickViewProduct,
+      vipState.isVip,
+      vipState.phone,
+      activateVip,
+      deactivateVip,
+      isVipModalOpen,
       theme,
       toggleTheme,
       toastMessage,

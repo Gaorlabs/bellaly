@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Heart, Minus, Plus, X } from 'lucide-react';
+import { ArrowRight, Crown, Heart, Minus, Plus, X } from 'lucide-react';
 import { formatPEN } from '../config/store';
 import { useStore } from '../context/StoreContext';
 import { EditorialImage } from './EditorialImage';
@@ -13,6 +13,7 @@ export function QuickViewModal() {
     addToCart,
     toggleWishlist,
     isWishlisted,
+    isVipMember,
   } = useStore();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -86,23 +87,48 @@ export function QuickViewModal() {
 
             <div className="flex flex-col justify-between p-5 sm:p-8">
               <div>
-                <p className="text-xs text-muted">
-                  {quickViewProduct.marca} · <span className="capitalize">{quickViewProduct.subcategoria}</span>
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs text-muted">
+                    {quickViewProduct.marca} · <span className="capitalize">{quickViewProduct.subcategoria}</span>
+                  </p>
+                  {quickViewProduct.esPrimicia && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wider uppercase bg-[#1a131b] text-[#F4D99B] border border-[#D4AF37]/50 px-2 py-0.5">
+                      <Crown className="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
+                      Primicia VIP
+                    </span>
+                  )}
+                </div>
+
                 <h2 id="quick-view-title" className="mt-1.5 font-serif text-3xl leading-tight">
                   {quickViewProduct.nombre}
                 </h2>
 
-                <div className="mt-3 flex items-baseline gap-2.5 tabular-nums">
-                  <span className="text-xl font-semibold">
-                    {formatPEN(quickViewProduct.precio)}
-                  </span>
-                  {quickViewProduct.precioAnterior && (
-                    <span className="text-sm text-muted line-through">
-                      {formatPEN(quickViewProduct.precioAnterior)}
+                {/* Precios: estándar vs Socio VIP */}
+                {isVipMember && quickViewProduct.precioSocio ? (
+                  <div className="mt-3 flex flex-wrap items-baseline gap-2.5 tabular-nums">
+                    <span className="text-2xl font-bold text-[#B03264] dark:text-[#F2A4C1]">
+                      {formatPEN(quickViewProduct.precioSocio)}
                     </span>
-                  )}
-                </div>
+                    <span className="text-sm text-muted line-through">
+                      {formatPEN(quickViewProduct.precio)}
+                    </span>
+                    <span className="inline-flex items-center gap-1 bg-[#D4AF37]/20 border border-[#D4AF37]/50 text-[#8f711b] dark:text-[#F4D99B] text-[11px] font-semibold px-2 py-0.5">
+                      <Crown className="h-3 w-3" />
+                      Socia VIP (-12%)
+                    </span>
+                  </div>
+                ) : (
+                  <div className="mt-3 flex items-baseline gap-2.5 tabular-nums">
+                    <span className="text-xl font-semibold">
+                      {formatPEN(quickViewProduct.precio)}
+                    </span>
+                    {quickViewProduct.precioAnterior && (
+                      <span className="text-sm text-muted line-through">
+                        {formatPEN(quickViewProduct.precioAnterior)}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 <p className="mt-4 text-sm leading-relaxed text-muted">
                   {quickViewProduct.descripcion}

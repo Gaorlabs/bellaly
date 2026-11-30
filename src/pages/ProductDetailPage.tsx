@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ChevronDown,
+  Crown,
   Heart,
   Minus,
   Plus,
@@ -23,7 +24,7 @@ import { ProductCard } from '../components/ProductCard';
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { products, addToCart, toggleWishlist, isWishlisted, showToast } = useStore();
+  const { products, addToCart, toggleWishlist, isWishlisted, showToast, isVipMember, openVipModal } = useStore();
 
   const product = useMemo(
     () => products.find((p) => p.slug === slug) ?? null,
@@ -305,6 +306,13 @@ export function ProductDetailPage() {
               </span>
             </div>
 
+            {product.esPrimicia && (
+              <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 bg-[#1a131b] border border-[#D4AF37]/50 text-[#F4D99B] text-xs font-semibold uppercase tracking-wider">
+                <Crown className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+                <span>Primicia VIP · Preventa Oficial</span>
+              </div>
+            )}
+
             <div className="flex items-start justify-between gap-3">
               <h1 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.08] text-ink">
                 {product.nombre}
@@ -319,21 +327,73 @@ export function ProductDetailPage() {
               </button>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-baseline gap-3 tabular-nums">
-              <span className="text-2xl font-semibold text-ink">
-                {formatPEN(product.precio)}
-              </span>
-              {product.precioAnterior && product.precioAnterior > product.precio && (
-                <>
-                  <span className="text-base text-muted line-through">
-                    {formatPEN(product.precioAnterior)}
+            {/* Precios: estándar vs Socio VIP */}
+            {isVipMember && product.precioSocio ? (
+              <div className="mt-4 space-y-2">
+                <div className="flex flex-wrap items-baseline gap-3 tabular-nums">
+                  <span className="text-3xl font-bold text-[#B03264] dark:text-[#F2A4C1]">
+                    {formatPEN(product.precioSocio)}
                   </span>
-                  <span className="text-xs font-semibold text-sale">
-                    Ahorras {formatPEN(savings)}
+                  <span className="text-lg text-muted line-through">
+                    {formatPEN(product.precio)}
                   </span>
-                </>
-              )}
-            </div>
+                  <span className="inline-flex items-center gap-1 bg-[#D4AF37]/20 border border-[#D4AF37]/45 text-[#8f711b] dark:text-[#F4D99B] text-xs font-semibold px-2.5 py-1">
+                    <Crown className="h-3 w-3" />
+                    Precio Socia VIP (-12%)
+                  </span>
+                </div>
+                <p className="text-xs text-muted flex items-center gap-1.5">
+                  <span className="text-[#D4AF37]">✨</span>
+                  <span>Beneficio activo: precio exclusivo + muestra de perfume gratis incluida.</span>
+                </p>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3">
+                <div className="flex flex-wrap items-baseline gap-3 tabular-nums">
+                  <span className="text-2xl font-semibold text-ink">
+                    {formatPEN(product.precio)}
+                  </span>
+                  {product.precioAnterior && product.precioAnterior > product.precio && (
+                    <>
+                      <span className="text-base text-muted line-through">
+                        {formatPEN(product.precioAnterior)}
+                      </span>
+                      <span className="text-xs font-semibold text-sale">
+                        Ahorras {formatPEN(savings)}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {product.precioSocio && (
+                  <div className="rounded-xl bg-gradient-to-r from-[#261324] via-[#1b101b] to-[#120d13] p-3.5 border border-[#D4AF37]/40 text-white flex items-center justify-between gap-3 shadow-sm">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-8 w-8 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0">
+                        <Crown className="h-4 w-4 text-[#F4D99B]" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold text-[#F4D99B]">
+                          Precio Socia VIP: {formatPEN(product.precioSocio)}
+                        </p>
+                        <p className="text-[11px] text-white/70">
+                          Para integrantes del grupo oficial de WhatsApp
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerHaptic('light');
+                        openVipModal();
+                      }}
+                      className="bg-[#B03264] hover:bg-[#c23b71] text-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider shrink-0 transition-colors"
+                    >
+                      Activar Pase
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Selector de color o tono con muestras */}
@@ -609,9 +669,16 @@ export function ProductDetailPage() {
       <div className="fixed inset-x-0 bottom-0 z-30 md:hidden bg-canvas/95 backdrop-blur-md border-t border-hairline px-4 pt-2.5 pb-2.5 pb-safe flex items-center justify-between gap-3 app-chrome">
         <div className="min-w-0">
           <p className="text-[11px] text-muted truncate">{activeVariant?.nombre}</p>
-          <p className="text-base font-semibold text-ink tabular-nums">
-            {formatPEN(product.precio)}
-          </p>
+          <div className="flex items-baseline gap-1.5 tabular-nums">
+            <span className="text-base font-bold text-ink">
+              {formatPEN(isVipMember && product.precioSocio ? product.precioSocio : product.precio)}
+            </span>
+            {isVipMember && product.precioSocio && (
+              <span className="text-[10px] text-[#B03264] dark:text-[#F4D99B] font-semibold uppercase">
+                VIP
+              </span>
+            )}
+          </div>
         </div>
         <button
           type="button"

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
+import { Crown, Gift, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import { STORE_CONFIG, formatPEN } from '../config/store';
 import { useStore } from '../context/StoreContext';
 import { triggerHaptic } from '../utils/haptics';
@@ -18,6 +18,8 @@ export function CartDrawer() {
     closeCart,
     updateCartQuantity,
     removeFromCart,
+    isVipMember,
+    openVipModal,
   } = useStore();
   const navigate = useNavigate();
 
@@ -112,6 +114,45 @@ export function CartDrawer() {
                 />
               </div>
             </div>
+
+            {/* Banner de Membresía VIP WhatsApp */}
+            {isVipMember ? (
+              <div className="px-5 sm:px-6 py-2.5 bg-gradient-to-r from-[#21111d] to-[#120d13] text-white border-b border-[#D4AF37]/35 flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2">
+                  <Crown className="h-4 w-4 text-[#F4D99B] shrink-0" aria-hidden="true" />
+                  <div>
+                    <span className="font-semibold text-[#F4D99B]">Socia VIP Activa</span>
+                    <span className="text-white/70 block sm:inline sm:ml-1 text-[11px]">· Precios con 12% OFF + muestra de perfume gratis</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={openVipModal}
+                  className="text-[11px] text-[#E5C378] hover:underline uppercase tracking-wider font-semibold shrink-0 ml-2"
+                >
+                  Ver pase
+                </button>
+              </div>
+            ) : (
+              <div className="px-5 sm:px-6 py-2 bg-[#DF5E90]/10 border-b border-hairline flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2 text-ink">
+                  <Crown className="h-4 w-4 text-[#B03264] shrink-0" aria-hidden="true" />
+                  <p className="text-[11px] leading-tight">
+                    ¿Perteneces al grupo de WhatsApp? <strong className="font-semibold">Activa tu Pase VIP</strong> y ahorra 12%.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light');
+                    openVipModal();
+                  }}
+                  className="text-[11px] text-[#B03264] font-semibold hover:underline shrink-0 ml-2"
+                >
+                  Activar
+                </button>
+              </div>
+            )}
 
             {/* Lista de productos */}
             {cart.length === 0 ? (
@@ -244,6 +285,15 @@ export function CartDrawer() {
                           : `Recojo gratis · Envío desde ${formatPEN(STORE_CONFIG.shippingHuancayoFee)}`}
                       </span>
                     </div>
+                    {isVipMember && (
+                      <div className="flex items-center justify-between text-xs text-[#B03264] dark:text-[#F4D99B] font-medium pt-0.5">
+                        <span className="flex items-center gap-1.5">
+                          <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+                          Regalo Socia VIP:
+                        </span>
+                        <span>Muestra de perfume gratis</span>
+                      </div>
+                    )}
                   </div>
 
                   <button

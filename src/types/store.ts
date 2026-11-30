@@ -37,6 +37,7 @@ export interface Product {
   subcategoria: SubcategoryId;
   precio: number;
   precioAnterior?: number;
+  precioSocio?: number;
   imagenes: ProductImage[];
   variantes: ProductVariant[];
   stock: number;
@@ -45,6 +46,7 @@ export interface Product {
   etiquetas: string[];
   esNovedad?: boolean;
   esEstrella?: boolean;
+  esPrimicia?: boolean;
   rating: number;
   reviewCount: number;
   creadoEn: string;
@@ -62,6 +64,7 @@ export interface CartItem {
   variantHex: string;
   precio: number;
   precioAnterior?: number;
+  precioSocio?: number;
   cantidad: number;
   stockDisponible: number;
 }

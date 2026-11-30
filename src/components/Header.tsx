@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronLeft, Heart, MapPin, Menu, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
+import { ChevronLeft, Crown, Heart, MapPin, Menu, Moon, Search, ShoppingBag, Sun, X } from 'lucide-react';
 import { EDITORIAL_EASE, SPRING_BOUNCE, SPRING_SHEET, SPRING_SNAPPY } from '../config/motion';
 import { STORE_CONFIG } from '../config/store';
 import { useStore } from '../context/StoreContext';
@@ -39,6 +39,8 @@ export function Header() {
     openSearch,
     theme,
     toggleTheme,
+    isVipMember,
+    openVipModal,
   } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -112,17 +114,27 @@ export function Header() {
               </motion.span>
               <Link
                 to="/"
-                className="hidden md:inline-block font-serif text-2xl sm:text-[26px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap shrink-0"
+                className="hidden md:flex flex-col items-start justify-center leading-none py-0.5 group shrink-0"
               >
-                {STORE_CONFIG.brandName}
+                <span className="font-serif text-2xl sm:text-[25px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap group-hover:text-white transition-colors">
+                  {STORE_CONFIG.brandName}
+                </span>
+                <span className="text-[8px] sm:text-[8.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] -mt-0.5">
+                  Boutique
+                </span>
               </Link>
             </>
           ) : (
             <Link
               to="/"
-              className="font-serif text-2xl sm:text-[26px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap shrink-0"
+              className="flex flex-col items-start justify-center leading-none py-0.5 group shrink-0"
             >
-              {STORE_CONFIG.brandName}
+              <span className="font-serif text-[22px] sm:text-[25px] font-medium tracking-[0.18em] text-ivory whitespace-nowrap group-hover:text-white transition-colors">
+                {STORE_CONFIG.brandName}
+              </span>
+              <span className="text-[8px] sm:text-[8.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] -mt-0.5">
+                Boutique
+              </span>
             </Link>
           )}
         </div>
@@ -158,9 +170,29 @@ export function Header() {
 
         {/* Zona 3: Instalar app, buscador, tema, favoritos y carrito */}
         <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
-          <div className="hidden sm:block">
-            <PWAInstallButton variant="compact" />
+          <div className="shrink-0">
+            <PWAInstallButton variant="header-pill" />
           </div>
+
+          {/* Botón de Acceso Socio VIP WhatsApp */}
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => {
+              triggerHaptic('light');
+              openVipModal();
+            }}
+            aria-label={isVipMember ? 'Ver membresía de Socia VIP' : 'Abrir Club de Socios VIP WhatsApp'}
+            className={`inline-flex h-9 items-center gap-1.5 px-2 sm:px-2.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
+              isVipMember
+                ? 'bg-gradient-to-r from-[#B03264] to-[#751c40] text-white border border-[#E5C378]/60 shadow-[0_0_12px_rgba(229,195,120,0.25)]'
+                : 'text-[#F2A4C1] hover:text-white border border-[#DF5E90]/40 hover:border-[#DF5E90] bg-[#DF5E90]/10'
+            }`}
+          >
+            <Crown className={`h-3.5 w-3.5 ${isVipMember ? 'text-[#F4D99B]' : 'text-[#E5C378]'}`} aria-hidden="true" />
+            <span className="hidden sm:inline">{isVipMember ? 'Socia VIP' : 'Pase VIP'}</span>
+            <span className="sm:hidden">{isVipMember ? 'VIP' : 'VIP'}</span>
+          </motion.button>
 
           <motion.button
             type="button"
@@ -270,9 +302,14 @@ export function Header() {
                   <Link
                     to="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="font-serif text-2xl tracking-[0.18em]"
+                    className="flex flex-col items-start leading-none py-1"
                   >
-                    {STORE_CONFIG.brandName}
+                    <span className="font-serif text-2xl tracking-[0.18em] text-ivory">
+                      {STORE_CONFIG.brandName}
+                    </span>
+                    <span className="text-[8.5px] font-sans font-light tracking-[0.36em] uppercase text-[#E5C378]/90 pl-[0.14em] mt-0.5">
+                      Boutique
+                    </span>
                   </Link>
                   <motion.button
                     type="button"
@@ -316,7 +353,37 @@ export function Header() {
                 </nav>
               </div>
 
-              <div className="border-t border-white/10 pt-5 space-y-3 text-xs text-ivory/70">
+              <div className="border-t border-white/10 pt-4 space-y-3 text-xs text-ivory/70">
+                {/* Banner Club VIP WhatsApp */}
+                <div className="rounded-lg bg-gradient-to-br from-[#2a1727] to-[#120d13] p-3 border border-[#D4AF37]/35 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-[#E5C378] font-semibold text-[11px] uppercase tracking-wider">
+                      <Crown className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+                      Club VIP WhatsApp
+                    </span>
+                    {isVipMember && (
+                      <span className="bg-[#D4AF37]/20 text-[#F4D99B] text-[9px] font-bold px-1.5 py-0.5 rounded">
+                        ACTIVA
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-[11px] text-white/70 leading-snug">
+                    {isVipMember
+                      ? 'Tienes 12% OFF en catálogo y muestras gratis.'
+                      : 'Activa tu pase para 12% OFF y primicias exclusivas.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openVipModal();
+                    }}
+                    className="mt-2.5 w-full bg-[#B03264] hover:bg-[#c23b71] text-white py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                  >
+                    {isVipMember ? 'Ver mi tarjeta VIP' : 'Activar Pase VIP'}
+                  </button>
+                </div>
+
                 <PWAInstallButton
                   variant="drawer"
                   onActionDone={() => setMobileMenuOpen(false)}

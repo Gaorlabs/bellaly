@@ -4,7 +4,8 @@
  */
 export const STORE_CONFIG = {
   brandName: 'BELLALY',
-  brandFullName: 'BELLALY Perú',
+  brandFullName: 'BELLALY Boutique · Perú',
+  subName: 'Boutique',
   tagline: 'Maquillaje, Perfumes, Accesorios y Marroquinería',
   currencySymbol: 'S/',
   locale: 'es-PE',
@@ -27,12 +28,20 @@ export const STORE_CONFIG = {
   whatsappNumber: '51999999999',
   contactEmail: 'hola@bellaly.pe',
 
-  // Redes sociales
+  // Redes sociales y Comunidad
   social: {
     instagramHandle: '@bellaly.peru',
     instagramUrl: 'https://instagram.com',
     tiktokHandle: '@bellaly.peru',
     tiktokUrl: 'https://tiktok.com',
+  },
+
+  // Club de Socios VIP / Grupo de WhatsApp oficial
+  vipClub: {
+    secretCode: 'BELLALY-VIP',
+    whatsappGroupUrl: 'https://chat.whatsapp.com/invite/BELLALY-VIP-HUANCAYO', // Enlace del grupo de WhatsApp
+    discountPercentage: 12,
+    freeGiftDescription: 'Muestra exclusiva de perfume en cada pedido',
   },
 
   // Tienda física principal en Huancayo

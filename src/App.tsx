@@ -7,10 +7,13 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAMobileFloatingBanner } from './components/PWAInstallButton';
+import { PullToRefresh } from './components/PullToRefresh';
 import { QuickViewModal } from './components/QuickViewModal';
 import { SearchModal } from './components/SearchModal';
 import { SplashIntro } from './components/SplashIntro';
 import { ToastBanner } from './components/ToastBanner';
+import { VipMemberModal } from './components/VipMemberModal';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { EDITORIAL_EASE } from './config/motion';
 import { StoreProvider } from './context/StoreContext';
@@ -126,6 +129,7 @@ export default function App() {
 
             <AnnouncementBar />
             <Header />
+            <PullToRefresh />
             <SplashIntro />
 
             <main id="contenido-principal" className="flex-1">
@@ -134,7 +138,8 @@ export default function App() {
 
             <Footer />
 
-            {/* Navegación móvil tipo app nativa + overlays globales + estado offline/PWA */}
+            {/* Navegación móvil tipo app nativa + banner flotante de instalación PWA + overlays globales */}
+            <PWAMobileFloatingBanner />
             <MobileBottomNav />
             <OfflineIndicator />
             <CartDrawer />
@@ -142,6 +147,7 @@ export default function App() {
             <QuickViewModal />
             <SearchModal />
             <ToastBanner />
+            <VipMemberModal />
           </div>
         </StoreProvider>
       </BrowserRouter>

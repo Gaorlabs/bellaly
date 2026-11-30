@@ -513,11 +513,12 @@ export function CategoryPage({ mode }: CategoryPageProps) {
                 {displayedProducts.map((product, idx) => (
                   <motion.div
                     key={product.id}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 36, scale: 0.985 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.08 }}
                     transition={{
-                      delay: Math.min((idx % 8) * 0.04, 0.24),
-                      duration: 0.36,
+                      delay: (idx % 2 === 0 ? 0 : 0.06),
+                      duration: 0.54,
                       ease: EDITORIAL_EASE,
                     }}
                   >

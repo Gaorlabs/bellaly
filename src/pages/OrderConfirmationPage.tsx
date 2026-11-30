@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   CheckCircle2,
   Clock,
+  Crown,
   ExternalLink,
+  Gift,
   MessageCircle,
   Package,
   Truck,
 } from 'lucide-react';
 import { ORDER_STATUS_META, STORE_CONFIG, formatPEN } from '../config/store';
+import { useStore } from '../context/StoreContext';
 import { useSeo } from '../hooks/useSeo';
 import { orderService } from '../services/orderService';
 import type { Order, OrderStatus } from '../types/store';
@@ -36,6 +39,9 @@ function StatusIcon({ status }: { status: OrderStatus }) {
 
 export function OrderConfirmationPage() {
   const { id } = useParams<{ id: string }>();
+  const { isVipMember } = useStore();
+  const location = useLocation();
+  const isVip = Boolean((location.state as { isVipMember?: boolean } | null)?.isVipMember || isVipMember);
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -100,15 +106,25 @@ export function OrderConfirmationPage() {
     subtotal: order.subtotal,
     costoEnvio: order.costoEnvio,
     total: order.total,
+    isVipMember: isVip,
   });
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-8 py-12 sm:py-16 space-y-10">
       {/* Cabecera de confirmación */}
       <header className="border-b border-hairline pb-8 space-y-4">
-        <div className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] ${statusMeta.toneClass}`}>
-          <StatusIcon status={order.estado} />
-          <span>{statusMeta.label}</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] ${statusMeta.toneClass}`}>
+            <StatusIcon status={order.estado} />
+            <span>{statusMeta.label}</span>
+          </div>
+
+          {isVip && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#1a131b] border border-[#D4AF37]/50 text-[#F4D99B] text-xs font-semibold uppercase tracking-wider">
+              <Crown className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+              Socia VIP · Muestra de perfume incluida
+            </span>
+          )}
         </div>
 
         <h1 className="font-serif text-4xl sm:text-5xl text-ink leading-tight">

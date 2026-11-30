@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   CreditCard,
+  Crown,
   ImagePlus,
   Lock,
   MapPin,
@@ -38,6 +39,7 @@ export function buildWhatsAppOrderUrl(params: {
   subtotal: number;
   costoEnvio: number;
   total: number;
+  isVipMember?: boolean;
 }): string {
   const lines = [
     `Hola ${STORE_CONFIG.brandName}, acabo de realizar mi pago por Yape.`,
@@ -48,6 +50,7 @@ export function buildWhatsAppOrderUrl(params: {
     `*Celular:* ${params.cliente.celular}`,
     `*Entrega:* ${params.cliente.direccion}, ${params.cliente.distrito} - ${params.cliente.departamento}`,
     `*Referencia:* ${params.cliente.referencia}`,
+    params.isVipMember ? `*Membresía:* ⭐ Socia VIP Activa (Incluye muestra gratis de perfume)` : null,
     ``,
     `*Productos:*`,
     ...params.items.map(
@@ -66,7 +69,7 @@ export function buildWhatsAppOrderUrl(params: {
 }
 
 export function CheckoutPage() {
-  const { cart, cartSubtotal, clearCart, showToast } = useStore();
+  const { cart, cartSubtotal, clearCart, showToast, isVipMember } = useStore();
   const navigate = useNavigate();
 
   const [step, setStep] = useState<CheckoutStep>(1);
@@ -238,7 +241,7 @@ export function CheckoutPage() {
       triggerHaptic('success');
       clearCart();
       navigate(`/pedido/${created.id}`, {
-        state: { justCreated: true, openWhatsAppPrompt: withReceipt },
+        state: { justCreated: true, openWhatsAppPrompt: withReceipt, isVipMember },
       });
     } finally {
       setIsSubmitting(false);
@@ -873,11 +876,32 @@ export function CheckoutPage() {
                 {costoEnvio === 0 ? 'Gratis' : formatPEN(costoEnvio)}
               </span>
             </div>
+            {isVipMember && (
+              <div className="flex justify-between text-xs text-[#B03264] dark:text-[#F4D99B] font-medium pt-0.5">
+                <span className="flex items-center gap-1.5">
+                  <Crown className="h-3.5 w-3.5" aria-hidden="true" />
+                  Beneficio Socia VIP:
+                </span>
+                <span>Muestra de perfume gratis</span>
+              </div>
+            )}
             <div className="flex justify-between pt-3 border-t border-hairline text-base font-semibold text-ink">
               <span>Total a pagar</span>
               <span className="tabular-nums text-lg">{formatPEN(totalFinal)}</span>
             </div>
           </div>
+
+          {isVipMember && (
+            <div className="rounded-lg bg-gradient-to-r from-[#261324] to-[#120d13] p-3 border border-[#D4AF37]/35 text-xs text-white space-y-1">
+              <div className="flex items-center gap-1.5 text-[#F4D99B] font-semibold">
+                <Crown className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+                <span>Pase de Socia VIP Activo</span>
+              </div>
+              <p className="text-[11px] text-white/70">
+                12% OFF aplicado en tus productos + muestra de perfume importado gratis en este pedido.
+              </p>
+            </div>
+          )}
 
           <p className="flex items-center gap-2 text-[11px] text-muted pt-1">
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
